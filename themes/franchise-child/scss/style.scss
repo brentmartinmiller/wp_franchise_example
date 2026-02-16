@@ -1,0 +1,19 @@
+/*!
+Theme Name:   Franchise Child
+Description:  Child theme of Twenty Twenty-Five for the franchise project.
+Template:     twentytwentyfive
+Version:      1.0.0
+Text Domain:  franchise-child
+*/
+
+// Import variables and mixins first
+@import 'variables';
+@import 'mixins';
+
+// Import base styles
+@import 'base';
+
+// Import component styles
+@import 'header';
+@import 'footer';
+@import 'location';

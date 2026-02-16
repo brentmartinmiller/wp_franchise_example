@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<ruleset name="Franchise Location Manager">
+    <description>WordPress coding standards for the Franchise Location Manager plugin.</description>
+
+    <!-- Scan only plugin files -->
+    <file>./plugins/franchise-location-manager</file>
+
+    <!-- Exclude vendor and assets -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/assets/*</exclude-pattern>
+
+    <!-- Use WordPress Extra (includes Core + best practices) -->
+    <rule ref="WordPress-Extra">
+        <!-- Allow short array syntax -->
+        <exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+    </rule>
+
+    <!-- WordPress documentation standards -->
+    <rule ref="WordPress-Docs"/>
+
+    <!-- Check for PHP cross-version compatibility (7.4+) -->
+    <config name="testVersion" value="7.4-"/>
+    <rule ref="PHPCompatibilityWP"/>
+
+    <!-- WordPress minimum version -->
+    <config name="minimum_wp_version" value="6.0"/>
+
+    <!-- Text domain for i18n -->
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="franchise-location-manager"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Prefixes for hooks, functions, classes. "flm" is intentionally short. -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <exclude name="WordPress.NamingConventions.PrefixAllGlobals.ShortPrefixPassed"/>
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="flm"/>
+                <element value="FLM"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Template filename must use underscore to match the CPT slug in WP template hierarchy. -->
+    <rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+        <exclude-pattern>*/templates/*</exclude-pattern>
+    </rule>
+
+    <!-- Allow the plugin's custom DB queries (already using prepare) -->
+    <rule ref="WordPress.DB.DirectDatabaseQuery">
+        <properties>
+            <property name="customCacheGetFunctions" type="array">
+                <element value="get_transient"/>
+            </property>
+            <property name="customCacheSetFunctions" type="array">
+                <element value="set_transient"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Show colors and progress -->
+    <arg name="colors"/>
+    <arg value="sp"/>
+
+    <!-- Use UTF-8 -->
+    <arg name="encoding" value="utf-8"/>
+</ruleset>

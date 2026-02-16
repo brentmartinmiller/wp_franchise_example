@@ -1,0 +1,22 @@
+{
+    "name": "brentmiller/franchise-location-manager",
+    "description": "WordPress Franchise Location Manager plugin development environment",
+    "type": "project",
+    "require-dev": {
+        "squizlabs/php_codesniffer": "^3.7",
+        "wp-coding-standards/wpcs": "^3.0",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "php-stubs/wordpress-stubs": "^6.4"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "phpcs": "phpcs",
+        "phpcbf": "phpcbf",
+        "lint": "phpcs --report=summary",
+        "lint:fix": "phpcbf"
+    }
+}

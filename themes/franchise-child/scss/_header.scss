@@ -1,0 +1,54 @@
+.site-header {
+  background-color: $white;
+  border-bottom: 1px solid $border-color;
+  padding: $spacer 0;
+  
+  .logo-wrapper {
+    @include flex-center;
+    gap: $spacer * 0.5;
+    
+    i {
+      color: $primary-color;
+      font-size: 2rem;
+    }
+    
+    h1 {
+      margin-bottom: 0;
+      font-size: 1.25rem;
+    }
+    
+    p {
+      color: $gray-600;
+      font-size: 0.875rem;
+      margin-bottom: 0;
+    }
+  }
+  
+  .navbar {
+    .nav-link {
+      color: $gray-700;
+      @include transition(color);
+      
+      &:hover {
+        color: $primary-color;
+      }
+      
+      &.active {
+        color: $primary-color;
+        font-weight: 500;
+      }
+    }
+  }
+  
+  .mobile-menu-toggle {
+    @include desktop {
+      display: none;
+    }
+  }
+  
+  .desktop-nav {
+    @include mobile {
+      display: none;
+    }
+  }
+}

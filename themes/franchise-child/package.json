@@ -1,0 +1,13 @@
+{
+  "name": "franchise-child",
+  "version": "1.0.0",
+  "description": "SASS build for Franchise Child WordPress theme",
+  "scripts": {
+    "sass": "sass scss/style.scss style.css",
+    "sass:watch": "sass --watch scss/style.scss style.css",
+    "sass:production": "sass scss/style.scss style.css --style=compressed"
+  },
+  "devDependencies": {
+    "sass": "^1.97.3"
+  }
+}

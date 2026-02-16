@@ -1,0 +1,95 @@
+// Base styles
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $gray-900;
+  background-color: $white;
+  margin: 0;
+  padding: 0;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  margin-bottom: $spacer * 0.5;
+  font-weight: 600;
+  line-height: 1.2;
+  color: $gray-900;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: $spacer;
+}
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  
+  &:hover {
+    color: darken($primary-color, 15%);
+  }
+}
+
+// Utilities
+.container {
+  width: 100%;
+  padding-right: $spacer;
+  padding-left: $spacer;
+  margin-right: auto;
+  margin-left: auto;
+  
+  @include desktop {
+    max-width: 960px;
+  }
+  
+  @include large-desktop {
+    max-width: 1140px;
+  }
+}
+
+.text-muted {
+  color: $gray-600 !important;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: $spacer * 0.25 !important; }
+.mb-2 { margin-bottom: $spacer * 0.5 !important; }
+.mb-3 { margin-bottom: $spacer !important; }
+.mb-4 { margin-bottom: $spacer * 1.5 !important; }
+.mb-5 { margin-bottom: $spacer * 3 !important; }
+
+.mt-0 { margin-top: 0 !important; }
+.mt-1 { margin-top: $spacer * 0.25 !important; }
+.mt-2 { margin-top: $spacer * 0.5 !important; }
+.mt-3 { margin-top: $spacer !important; }
+.mt-4 { margin-top: $spacer * 1.5 !important; }
+.mt-5 { margin-top: $spacer * 3 !important; }
+
+// Responsive helpers
+.d-none {
+  display: none !important;
+}
+
+.d-block {
+  display: block !important;
+}
+
+@include desktop {
+  .d-md-none {
+    display: none !important;
+  }
+  
+  .d-md-block {
+    display: block !important;
+  }
+}

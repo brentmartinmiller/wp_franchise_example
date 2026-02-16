@@ -1,0 +1,24 @@
+# Environment
+.env
+
+# Docker volumes
+db_data/
+wp_data/
+
+# Dependencies
+node_modules/
+vendor/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+
+# SCSS build artifacts (compiled from source)
+themes/franchise-child/style.css
+themes/franchise-child/style.css.map
+
+# Claude Code
+.claude/
